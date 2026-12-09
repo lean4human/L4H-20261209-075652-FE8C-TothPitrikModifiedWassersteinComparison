@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075652-FE8C-TothPitrikModifiedWassersteinComparison",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For any positive integer \\(d\\), let \\(H=(H_n)_{n=1}^N\\) be a finite family of Hermitian matrices on \\(\\mathbb C^d\\). For density matrices \\(\\rho,\\sigma\\), let \\(\\mathcal C_{\\rm q}(\\rho,\\sigma)\\) consist of the bipartite density matrices with first and second marginals \\(\\rho^{\\mathsf T},\\sigma\\), respectively. Let \\(\\mathcal C_{\\rm sep}(\\rho,\\sigma)\\) consist of separable bipartite density matrices with first and second marginals \\(\\rho,\\sigma\\), respectively.\n\nDefine\n\\[\n\\begin{aligned}\nD_{\\rm DPT}(\\rho,\\sigma)^2\n&=\\tfrac12\\min_{\\gamma\\in\\mathcal C_{\\rm q}(\\rho,\\sigma)}\n\\sum_{n=1}^N\\operatorname{Tr}\\!\\bigl[(H_n^{\\mathsf T}\\otimes I-I\\otimes H_n)^2\\gamma\\bigr],\\\\\nD_{\\rm DPT,sep}(\\rho,\\sigma)^2\n&=\\tfrac12\\min_{\\gamma\\in\\mathcal C_{\\rm sep}(\\rho,\\sigma)}\n\\sum_{n=1}^N\\operatorname{Tr}\\!\\bigl[(H_n\\otimes I-I\\otimes H_n)^2\\gamma\\bigr].\n\\end{aligned}\n\\]\nFor either subscript \\(X\\in\\{\\mathrm{DPT},\\mathrm{DPT,sep}\\}\\), set\n\\[\n\\widetilde D_X(\\rho,\\sigma)^2\n=D_X(\\rho,\\sigma)^2-\\tfrac12\\bigl(D_X(\\rho,\\rho)^2+D_X(\\sigma,\\sigma)^2\\bigr).\n\\]\nFor every such dimension and observable family and every pair of mixed density matrices, does\n\\[\n\\widetilde D_{\\rm DPT,sep}(\\rho,\\sigma)^2\n\\le \\widetilde D_{\\rm DPT}(\\rho,\\sigma)^2\n\\]\nhold?",
+          "title": "Tóth–Pitrik Conjecture 1 on modified De Palma–Trevisan Wasserstein distances",
+          "value": "Determines the direction in which the separable and unrestricted transport costs can be compared after each is corrected by its own self-costs."
+        },
+        "zh": {
+          "statement": "任取正整数 \\(d\\)，令 \\(H=(H_n)_{n=1}^N\\) 为 \\(\\mathbb C^d\\) 上有限组厄米矩阵。对密度矩阵 \\(\\rho,\\sigma\\)，令 \\(\\mathcal C_{\\rm q}(\\rho,\\sigma)\\) 为第一、第二边缘态分别等于 \\(\\rho^{\\mathsf T},\\sigma\\) 的双体密度矩阵的集合，令 \\(\\mathcal C_{\\rm sep}(\\rho,\\sigma)\\) 为第一、第二边缘态分别等于 \\(\\rho,\\sigma\\) 的可分双体密度矩阵的集合。\n\n定义\n\\[\n\\begin{aligned}\nD_{\\rm DPT}(\\rho,\\sigma)^2\n&=\\tfrac12\\min_{\\gamma\\in\\mathcal C_{\\rm q}(\\rho,\\sigma)}\n\\sum_{n=1}^N\\operatorname{Tr}\\!\\bigl[(H_n^{\\mathsf T}\\otimes I-I\\otimes H_n)^2\\gamma\\bigr],\\\\\nD_{\\rm DPT,sep}(\\rho,\\sigma)^2\n&=\\tfrac12\\min_{\\gamma\\in\\mathcal C_{\\rm sep}(\\rho,\\sigma)}\n\\sum_{n=1}^N\\operatorname{Tr}\\!\\bigl[(H_n\\otimes I-I\\otimes H_n)^2\\gamma\\bigr].\n\\end{aligned}\n\\]\n对 \\(X\\in\\{\\mathrm{DPT},\\mathrm{DPT,sep}\\}\\) 中任一下标，令\n\\[\n\\widetilde D_X(\\rho,\\sigma)^2\n=D_X(\\rho,\\sigma)^2-\\tfrac12\\bigl(D_X(\\rho,\\rho)^2+D_X(\\sigma,\\sigma)^2\\bigr).\n\\]\n对所有上述维数、可观测量族和任意两个混合密度矩阵，是否总有\n\\[\n\\widetilde D_{\\rm DPT,sep}(\\rho,\\sigma)^2\n\\le \\widetilde D_{\\rm DPT}(\\rho,\\sigma)^2\n\\,?\n\\]",
+          "title": "Tóth–Pitrik 关于修正 De Palma–Trevisan Wasserstein 距离比较的猜想 1",
+          "value": "判定可分耦合代价和一般量子耦合代价各自扣除自代价后，原文提出的比较能否对两个任意混合态成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Géza Tóth",
+          "József Pitrik"
+        ],
+        "locator": "§III.C.1, p. 10, Conjecture 1, Eq. (98). Definitions are on p. 2, Eq. (1), p. 3, Eqs. (12), (13), (18)–(19), and p. 9, Eq. (90).",
+        "path": "README.md",
+        "prior_credit": "Tóth and Pitrik proved the comparison with a pure first state in Theorem 7 and posed the mixed-state comparison in Conjecture 1. The cited TrureTuring module gives a dimension-four counterexample using two mixed states.",
+        "revision": "2a168f9c0672f69d5bf10e3890ab1362462619fe",
+        "sha256": "b8c51b99056da27495fcc93d3591e9354cada5aebc30fd720a5ff5cedc48502a"
+      },
+      "state": "preparing",
+      "target_digest": "7dda55a15132a74f7d1c7b5c873515faf2d149cf90e8933a1a7f04a53c1e2c17"
+    }
+  }
 }
