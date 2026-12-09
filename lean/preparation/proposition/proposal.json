@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For any positive integer \\(d\\), let \\(H=(H_n)_{n=1}^N\\) be a finite family of Hermitian matrices on \\(\\mathbb C^d\\).",
+      "id": "finite-dimensions-observables",
+      "lean_fragment": "∀ (d N : ℕ) (H : Fin N → Mat d), (∀ n, (H n).IsHermitian) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite with trace one. Each of \\(\\rho\\) and \\(\\sigma\\) is mixed, meaning it has rank greater than one, or equivalently for a density matrix, its matrix square differs from itself.",
+      "id": "density-and-mixedness",
+      "lean_fragment": "∀ ρ σ : Mat d, IsDensity ρ → IsDensity σ → ρ * ρ ≠ ρ → σ * σ ≠ σ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For density matrices \\(\\rho,\\sigma\\), let \\(\\mathcal C_{\\rm q}(\\rho,\\sigma)\\) consist of the bipartite density matrices with first and second marginals \\(\\rho^{\\mathsf T},\\sigma\\), respectively.",
+      "id": "quantum-marginals",
+      "lean_fragment": "noncomputable def TothPitrik.firstMarginal {d : ℕ} (γ : Coupling d) : Mat d :=\n  fun i j => ∑ b, γ (i, b) (j, b)\n\nnoncomputable def TothPitrik.secondMarginal {d : ℕ} (γ : Coupling d) : Mat d :=\n  fun i j => ∑ a, γ (a, i) (a, j)\n\ndef TothPitrik.IsSeparable {d : ℕ} (γ : Coupling d) : Prop :=\n  ∃ (m : ℕ) (p : Fin m → ℝ) (A B : Fin m → Mat d),\n    (∀ k, 0 ≤ p k) ∧ (∑ k, p k = 1) ∧\n    (∀ k, IsDensity (A k) ∧ IsDensity (B k)) ∧\n    γ = ∑ k, (p k : ℂ) • (A k ⊗ₖ B k)\n\nopen TothPitrik (firstMarginal secondMarginal IsSeparable)\n\nnoncomputable def TothPitrik.quantumCouplings {d : ℕ} (ρ σ : Mat d) :\n    Set (Coupling d) :=\n  {γ | IsDensity γ ∧ firstMarginal γ = ρ.transpose ∧ secondMarginal γ = σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A separable state is a finite convex combination of tensor products of density matrices.",
+      "id": "separable-marginals",
+      "lean_fragment": "def TothPitrik.IsSeparable {d : ℕ} (γ : Coupling d) : Prop :=\n  ∃ (m : ℕ) (p : Fin m → ℝ) (A B : Fin m → Mat d),\n    (∀ k, 0 ≤ p k) ∧ (∑ k, p k = 1) ∧\n    (∀ k, IsDensity (A k) ∧ IsDensity (B k)) ∧\n    γ = ∑ k, (p k : ℂ) • (A k ⊗ₖ B k)\n\nopen TothPitrik (firstMarginal secondMarginal IsSeparable)\n\nnoncomputable def TothPitrik.quantumCouplings {d : ℕ} (ρ σ : Mat d) :\n    Set (Coupling d) :=\n  {γ | IsDensity γ ∧ firstMarginal γ = ρ.transpose ∧ secondMarginal γ = σ}\n\nnoncomputable def TothPitrik.separableCouplings {d : ℕ} (ρ σ : Mat d) :\n    Set (Coupling d) :=\n  {γ | IsDensity γ ∧ IsSeparable γ ∧ secondMarginal γ = σ ∧ firstMarginal γ = ρ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nD_{\\rm DPT}(\\rho,\\sigma)^2\n&=\\tfrac12\\min_{\\gamma\\in\\mathcal C_{\\rm q}(\\rho,\\sigma)}\n\\sum_{n=1}^N\\operatorname{Tr}\\!\\bigl[(H_n^{\\mathsf T}\\otimes I-I\\otimes H_n)^2\\gamma\\bigr],\\\\\nD_{\\rm DPT,sep}(\\rho,\\sigma)^2\n&=\\tfrac12\\min_{\\gamma\\in\\mathcal C_{\\rm sep}(\\rho,\\sigma)}\n\\sum_{n=1}^N\\operatorname{Tr}\\!\\bigl[(H_n\\otimes I-I\\otimes H_n)^2\\gamma\\bigr].\n\\end{aligned}",
+      "id": "unmodified-squared-costs",
+      "lean_fragment": "noncomputable def TothPitrik.quantumCost {d N : ℕ} (H : Fin N → Mat d)\n    (γ : Coupling d) : ℝ :=\n  (((1 / 2 : ℂ) • ∑ n, ((H n).transpose ⊗ₖ 1 - 1 ⊗ₖ H n) ^ 2) * γ).trace.re\n\nnoncomputable def TothPitrik.separableCost {d N : ℕ} (H : Fin N → Mat d)\n    (γ : Coupling d) : ℝ :=\n  (((1 / 2 : ℂ) • ∑ n, (H n ⊗ₖ 1 - 1 ⊗ₖ H n) ^ 2) * γ).trace.re\n\nnoncomputable def TothPitrik.quantumSquared {d N : ℕ} (H : Fin N → Mat d)\n    (ρ σ : Mat d) : ℝ :=\n  sInf (TothPitrik.quantumCost H '' TothPitrik.quantumCouplings ρ σ)\n\nnoncomputable def TothPitrik.separableSquared {d N : ℕ} (H : Fin N → Mat d)\n    (ρ σ : Mat d) : ℝ :=\n  sInf (TothPitrik.separableCost H '' TothPitrik.separableCouplings ρ σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For either subscript \\(X\\in\\{\\mathrm{DPT},\\mathrm{DPT,sep}\\}\\), set\n\\[\n\\widetilde D_X(\\rho,\\sigma)^2\n=D_X(\\rho,\\sigma)^2-\\tfrac12\\bigl(D_X(\\rho,\\rho)^2+D_X(\\sigma,\\sigma)^2\\bigr).",
+      "id": "modifications",
+      "lean_fragment": "noncomputable def TothPitrik.modifiedQuantumSquared {d N : ℕ}\n    (H : Fin N → Mat d) (ρ σ : Mat d) : ℝ :=\n  TothPitrik.quantumSquared H ρ σ -\n    (TothPitrik.quantumSquared H ρ ρ + TothPitrik.quantumSquared H σ σ) / 2\n\nnoncomputable def TothPitrik.modifiedSeparableSquared {d N : ℕ}\n    (H : Fin N → Mat d) (ρ σ : Mat d) : ℝ :=\n  TothPitrik.separableSquared H ρ σ -\n    (TothPitrik.separableSquared H ρ ρ + TothPitrik.separableSquared H σ σ) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such dimension and observable family and every pair of mixed density matrices, does\n\\[\n\\widetilde D_{\\rm DPT,sep}(\\rho,\\sigma)^2\n\\le \\widetilde D_{\\rm DPT}(\\rho,\\sigma)^2\n\\]\nhold?",
+      "id": "comparison-direction",
+      "lean_fragment": "TothPitrik.modifiedSeparableSquared H ρ σ ≤ TothPitrik.modifiedQuantumSquared H ρ σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a168f9c0672f69d5bf10e3890ab1362462619fe",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full mixed-state comparison with precisely ordered marginals and finite Hermitian observable families.",
+      "credit": "Géza Tóth and József Pitrik pose the mixed-state conjecture in arXiv:2506.14523v6 and prove the pure-first-state case in Theorem 7. The fixed TrureTuring development supplies the four-dimensional mixed-state counterexample.",
+      "motivation": "The conjecture compares two transport costs after each has been corrected by its own self-costs.",
+      "statement": "For any positive integer \\(d\\), let \\(H=(H_n)_{n=1}^N\\) be a finite family of Hermitian matrices on \\(\\mathbb C^d\\). For density matrices \\(\\rho,\\sigma\\), let \\(\\mathcal C_{\\rm q}(\\rho,\\sigma)\\) consist of the bipartite density matrices with first and second marginals \\(\\rho^{\\mathsf T},\\sigma\\), respectively. Let \\(\\mathcal C_{\\rm sep}(\\rho,\\sigma)\\) consist of separable bipartite density matrices with first and second marginals \\(\\rho,\\sigma\\), respectively.\n\nDefine\n\\[\n\\begin{aligned}\nD_{\\rm DPT}(\\rho,\\sigma)^2\n&=\\tfrac12\\min_{\\gamma\\in\\mathcal C_{\\rm q}(\\rho,\\sigma)}\n\\sum_{n=1}^N\\operatorname{Tr}\\!\\bigl[(H_n^{\\mathsf T}\\otimes I-I\\otimes H_n)^2\\gamma\\bigr],\\\\\nD_{\\rm DPT,sep}(\\rho,\\sigma)^2\n&=\\tfrac12\\min_{\\gamma\\in\\mathcal C_{\\rm sep}(\\rho,\\sigma)}\n\\sum_{n=1}^N\\operatorname{Tr}\\!\\bigl[(H_n\\otimes I-I\\otimes H_n)^2\\gamma\\bigr].\n\\end{aligned}\n\\]\nFor either subscript \\(X\\in\\{\\mathrm{DPT},\\mathrm{DPT,sep}\\}\\), set\n\\[\n\\widetilde D_X(\\rho,\\sigma)^2\n=D_X(\\rho,\\sigma)^2-\\tfrac12\\bigl(D_X(\\rho,\\rho)^2+D_X(\\sigma,\\sigma)^2\\bigr).\n\\]\nFor every such dimension and observable family and every pair of mixed density matrices, does\n\\[\n\\widetilde D_{\\rm DPT,sep}(\\rho,\\sigma)^2\n\\le \\widetilde D_{\\rm DPT}(\\rho,\\sigma)^2\n\\]\nhold?",
+      "title": "Tóth–Pitrik Conjecture 1 on modified De Palma–Trevisan Wasserstein distances"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留任意有限厄米可观测量族、两个混合输入和按保留的张量因子排序的边缘态。",
+      "credit": "Géza Tóth 与 József Pitrik 在 arXiv:2506.14523v6 提出混合态猜想，并在定理 7 证明首态为纯态的情形。固定提交的 TrureTuring 给出四维混合态反例。",
+      "motivation": "猜想比较可分与一般量子运输代价分别扣除自身平均自代价后的大小。",
+      "statement": "任取正整数 \\(d\\)，令 \\(H=(H_n)_{n=1}^N\\) 为 \\(\\mathbb C^d\\) 上有限组厄米矩阵。对密度矩阵 \\(\\rho,\\sigma\\)，令 \\(\\mathcal C_{\\rm q}(\\rho,\\sigma)\\) 为第一、第二边缘态分别等于 \\(\\rho^{\\mathsf T},\\sigma\\) 的双体密度矩阵的集合，令 \\(\\mathcal C_{\\rm sep}(\\rho,\\sigma)\\) 为第一、第二边缘态分别等于 \\(\\rho,\\sigma\\) 的可分双体密度矩阵的集合。\n\n定义\n\\[\n\\begin{aligned}\nD_{\\rm DPT}(\\rho,\\sigma)^2\n&=\\tfrac12\\min_{\\gamma\\in\\mathcal C_{\\rm q}(\\rho,\\sigma)}\n\\sum_{n=1}^N\\operatorname{Tr}\\!\\bigl[(H_n^{\\mathsf T}\\otimes I-I\\otimes H_n)^2\\gamma\\bigr],\\\\\nD_{\\rm DPT,sep}(\\rho,\\sigma)^2\n&=\\tfrac12\\min_{\\gamma\\in\\mathcal C_{\\rm sep}(\\rho,\\sigma)}\n\\sum_{n=1}^N\\operatorname{Tr}\\!\\bigl[(H_n\\otimes I-I\\otimes H_n)^2\\gamma\\bigr].\n\\end{aligned}\n\\]\n对 \\(X\\in\\{\\mathrm{DPT},\\mathrm{DPT,sep}\\}\\) 中任一下标，令\n\\[\n\\widetilde D_X(\\rho,\\sigma)^2\n=D_X(\\rho,\\sigma)^2-\\tfrac12\\bigl(D_X(\\rho,\\rho)^2+D_X(\\sigma,\\sigma)^2\\bigr).\n\\]\n对所有上述维数、可观测量族和任意两个混合密度矩阵，是否总有\n\\[\n\\widetilde D_{\\rm DPT,sep}(\\rho,\\sigma)^2\n\\le \\widetilde D_{\\rm DPT}(\\rho,\\sigma)^2\n\\,?\n\\]",
+      "title": "Tóth–Pitrik 关于修正 De Palma–Trevisan Wasserstein 距离比较的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-075652-FE8C-TothPitrikModifiedWassersteinComparison",
+  "review_scope": {
+    "boundary_cases": "No trace-one matrix occurs at dimension zero and no mixed density matrix occurs at dimension one. At zero observables or equal endpoints the comparison holds with equality.",
+    "correspondence": {
+      "conclusion": "The modified separable squared transport cost is asserted to be at most the modified unrestricted squared transport cost.",
+      "correspondence": "Finite-dimensional compactness identifies the two continuous minima with real infima. The tensor factors follow Eqs. (18)–(19). The pure-input identity in Eq. (22) pairs Hᵀ with the transposed input in Eq. (1).",
+      "definitions": "Two trace-one positive semidefinite inputs, ordered reduced states, unrestricted and separable coupling sets, half-normalized trace costs and subtraction of the mean squared self-cost.",
+      "hypotheses": "Arbitrary finite dimension and a finite family of Hermitian observables. Both inputs must be mixed density matrices, equivalently non-idempotent density matrices.",
+      "reviewer": "site-review-sOidO0Sf5kG3rXDFCVWPYHc9HMJWHB_p8lzJplz04m4",
+      "scope": "All of Conjecture 1 is represented. Theorem 7 establishes its pure-first-state counterpart. The decomposition and separable triangle questions in §III.C.3 involve triples of states.",
+      "source_statement": "Géza Tóth and József Pitrik, arXiv:2506.14523v6, §III.C.1, p. 10, Conjecture 1, Eq. (98). Use Eqs. (1), (12), (13), (18)–(19), and (90) for the definitions."
+    },
+    "dependencies": "The frozen target imports Mathlib. The disproof adapts the witness and real infimum bounds in TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22. The source correspondence uses the finite-dimensional spectral theorem and compactness.",
+    "domains": "Matrices on a finite-dimensional complex Hilbert space, equal local dimensions for the two-factor coupling, and finite Hermitian observable families.",
+    "nonvacuity": "Product couplings satisfy both kinds of constraints for every admissible pair. The reviewed pair of different four-dimensional diagonal mixed states and three Hermitian observables makes the proposed inequality strict in the opposite direction.",
+    "preparer": "site-publication-2a168f9c0672f69d5bf10e3890ab1362462619fe",
+    "reviewer": "site-review-sOidO0Sf5kG3rXDFCVWPYHc9HMJWHB_p8lzJplz04m4",
+    "source_sha256": "b8c51b99056da27495fcc93d3591e9354cada5aebc30fd720a5ff5cedc48502a",
+    "target_digest": "7dda55a15132a74f7d1c7b5c873515faf2d149cf90e8933a1a7f04a53c1e2c17"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Géza Tóth",
+      "József Pitrik"
+    ],
+    "locator": "§III.C.1, p. 10, Conjecture 1, Eq. (98). Definitions are on p. 2, Eq. (1), p. 3, Eqs. (12), (13), (18)–(19), and p. 9, Eq. (90).",
+    "path": "README.md",
+    "prior_credit": "Tóth and Pitrik proved the comparison with a pure first state in Theorem 7 and posed the mixed-state comparison in Conjecture 1. The cited TrureTuring module gives a dimension-four counterexample using two mixed states.",
+    "revision": "2a168f9c0672f69d5bf10e3890ab1362462619fe",
+    "sha256": "b8c51b99056da27495fcc93d3591e9354cada5aebc30fd720a5ff5cedc48502a"
+  },
+  "source_digest": "b8c51b99056da27495fcc93d3591e9354cada5aebc30fd720a5ff5cedc48502a",
+  "sources": {
+    "README.md": {
+      "sha256": "b8c51b99056da27495fcc93d3591e9354cada5aebc30fd720a5ff5cedc48502a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Kronecker\n\nabbrev TothPitrik.Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\nabbrev TothPitrik.Coupling (d : ℕ) := Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ\n\ndef TothPitrik.IsDensity {ι : Type} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℂ) : Prop :=\n  A.PosSemidef ∧ A.trace = 1\n\nopen TothPitrik (Mat Coupling IsDensity)\n\nnoncomputable def TothPitrik.firstMarginal {d : ℕ} (γ : Coupling d) : Mat d :=\n  fun i j => ∑ b, γ (i, b) (j, b)\n\nnoncomputable def TothPitrik.secondMarginal {d : ℕ} (γ : Coupling d) : Mat d :=\n  fun i j => ∑ a, γ (a, i) (a, j)\n\ndef TothPitrik.IsSeparable {d : ℕ} (γ : Coupling d) : Prop :=\n  ∃ (m : ℕ) (p : Fin m → ℝ) (A B : Fin m → Mat d),\n    (∀ k, 0 ≤ p k) ∧ (∑ k, p k = 1) ∧\n    (∀ k, IsDensity (A k) ∧ IsDensity (B k)) ∧\n    γ = ∑ k, (p k : ℂ) • (A k ⊗ₖ B k)\n\nopen TothPitrik (firstMarginal secondMarginal IsSeparable)\n\nnoncomputable def TothPitrik.quantumCouplings {d : ℕ} (ρ σ : Mat d) :\n    Set (Coupling d) :=\n  {γ | IsDensity γ ∧ firstMarginal γ = ρ.transpose ∧ secondMarginal γ = σ}\n\nnoncomputable def TothPitrik.separableCouplings {d : ℕ} (ρ σ : Mat d) :\n    Set (Coupling d) :=\n  {γ | IsDensity γ ∧ IsSeparable γ ∧ secondMarginal γ = σ ∧ firstMarginal γ = ρ}\n\nnoncomputable def TothPitrik.quantumCost {d N : ℕ} (H : Fin N → Mat d)\n    (γ : Coupling d) : ℝ :=\n  (((1 / 2 : ℂ) • ∑ n, ((H n).transpose ⊗ₖ 1 - 1 ⊗ₖ H n) ^ 2) * γ).trace.re\n\nnoncomputable def TothPitrik.separableCost {d N : ℕ} (H : Fin N → Mat d)\n    (γ : Coupling d) : ℝ :=\n  (((1 / 2 : ℂ) • ∑ n, (H n ⊗ₖ 1 - 1 ⊗ₖ H n) ^ 2) * γ).trace.re\n\nnoncomputable def TothPitrik.quantumSquared {d N : ℕ} (H : Fin N → Mat d)\n    (ρ σ : Mat d) : ℝ :=\n  sInf (TothPitrik.quantumCost H '' TothPitrik.quantumCouplings ρ σ)\n\nnoncomputable def TothPitrik.separableSquared {d N : ℕ} (H : Fin N → Mat d)\n    (ρ σ : Mat d) : ℝ :=\n  sInf (TothPitrik.separableCost H '' TothPitrik.separableCouplings ρ σ)\n\nnoncomputable def TothPitrik.modifiedQuantumSquared {d N : ℕ}\n    (H : Fin N → Mat d) (ρ σ : Mat d) : ℝ :=\n  TothPitrik.quantumSquared H ρ σ -\n    (TothPitrik.quantumSquared H ρ ρ + TothPitrik.quantumSquared H σ σ) / 2\n\nnoncomputable def TothPitrik.modifiedSeparableSquared {d N : ℕ}\n    (H : Fin N → Mat d) (ρ σ : Mat d) : ℝ :=\n  TothPitrik.separableSquared H ρ σ -\n    (TothPitrik.separableSquared H ρ ρ + TothPitrik.separableSquared H σ σ) / 2\n\n/-- Tóth–Pitrik, Conjecture 1, for mixed density matrices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d N : ℕ) (H : Fin N → Mat d), (∀ n, (H n).IsHermitian) →\n    ∀ ρ σ : Mat d, IsDensity ρ → IsDensity σ → ρ * ρ ≠ ρ → σ * σ ≠ σ →\n      TothPitrik.modifiedSeparableSquared H ρ σ ≤ TothPitrik.modifiedQuantumSquared H ρ σ\n",
+    "state": "preparing",
+    "target_digest": "7dda55a15132a74f7d1c7b5c873515faf2d149cf90e8933a1a7f04a53c1e2c17"
+  },
+  "target_id": "proposition"
+}

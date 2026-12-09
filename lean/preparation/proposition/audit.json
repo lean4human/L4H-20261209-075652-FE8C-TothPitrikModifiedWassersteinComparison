@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 0 the trace is zero, so a density premise is impossible. At N = 0 both cost operators are zero and the admissible coupling sets are nonempty.",
+      "clause": "finite-dimensions-observables",
+      "conclusion": "The comparison must hold for every admissible ordered pair of states for the single observable family chosen in these quantifiers.",
+      "definitions": "Mat d is the complex matrix algebra indexed by Fin d on each side. Fin N indexes the observable family.",
+      "dependencies": "The matrix space, Hermitian condition and finite indices are supplied by Mathlib and the frozen Mat abbreviation.",
+      "hypotheses": "The pointwise IsHermitian premise implements the source condition on each observable. Repeated observable entries are permitted.",
+      "nonvacuity": "Dimension two already admits mixed inputs and nonzero Hermitian observables. Dimension four with three observables supplies the reviewed witness.",
+      "quantifiers": "The outer quantifiers range over a common finite dimension, a finite family size and every observable family of that size.",
+      "scope_and_credit": "Equation (1) and §III.C.1 use an arbitrary observable family. The full orthogonal family condition in Eq. (99) is introduced in §III.C.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A trace-one positive semidefinite idempotent has eigenvalues zero or one and exactly one eigenvalue one. In dimension one every density matrix is pure.",
+      "clause": "density-and-mixedness",
+      "conclusion": "The weak inequality in Eq. (98) is asserted on pairs satisfying all four state premises.",
+      "definitions": "IsDensity means positive semidefiniteness and trace one. For a density matrix the spectral theorem makes non-idempotence equivalent to rank greater than one.",
+      "dependencies": "The density predicate is defined in the target. The equivalence of the mixedness tests follows from diagonalizing a Hermitian matrix and summing its eigenvalues.",
+      "hypotheses": "Each state must satisfy its own density and non-idempotence premises. Rank-deficient mixed states of rank at least two are included.",
+      "nonvacuity": "The diagonal witness states each have four positive diagonal entries and trace one. Their first diagonal entries 3/8 and 1/8 each change on squaring.",
+      "quantifiers": "Both state variables range independently over all matrices in the common dimension, subject to density and mixedness on each.",
+      "scope_and_credit": "The mixed-pair premise is the text of Conjecture 1. Tóth and Pitrik prove the pure-first-state case separately in Theorem 7, Eq. (95).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one reduced state is pure then the joint density matrix has support on a one-dimensional local factor and is the product of the two reduced states.",
+      "clause": "quantum-marginals",
+      "conclusion": "This is precisely the unrestricted feasible set for the cost with the transposed observable acting on the first tensor factor in Eq. (1).",
+      "definitions": "The sums compute the reduced matrices on the retained factors. The first reduced matrix is the ordinary transpose of the first input and the second is the second input.",
+      "dependencies": "The tensor product index type, the two explicit partial trace sums and the transpose are the definitions needed for this identification.",
+      "hypotheses": "The coupling itself must be positive semidefinite with trace one. The input conditions make both prescribed marginals density matrices because transposition preserves density.",
+      "nonvacuity": "The product ρᵀ⊗σ is feasible for every admissible input, since each factor has trace one.",
+      "quantifiers": "The first marginal sums over second-factor indices, the second over first-factor indices, and the set ranges over every joint density matrix with the prescribed two marginals.",
+      "scope_and_credit": "Eq. (1) lists ρᵀ and σ using subscripts for the retained-factor order. Eqs. (18)–(19) make that order explicit for the separable case and Eq. (22) confirms which factor pairs Hᵀ with ρᵀ. Eq. (B9) instead labels the factor traced out.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero weight is allowed and contributes zero. The condition that the weights sum to one excludes an empty ensemble.",
+      "clause": "separable-marginals",
+      "conclusion": "The Lean set is the feasible set for Eq. (13), with the same assignment of reduced states as the explicit product ensemble in Eqs. (18)–(19).",
+      "definitions": "The sum of scaled Kronecker products represents exactly a separable density matrix. Spectral decompositions of both factors refine any mixed-product decomposition to pure products.",
+      "dependencies": "Mathlib supplies the Kronecker product and matrix operations. Equivalence of the two ensemble descriptions uses finite-dimensional spectral decompositions and distributivity.",
+      "hypotheses": "The joint state must have the first retained marginal ρ and the second retained marginal σ, with neither input transposed.",
+      "nonvacuity": "The product ρ⊗σ is the one-term convex combination of two given density matrices and attains the required marginals.",
+      "quantifiers": "There is an arbitrary finite ensemble length, with real nonnegative weights summing to one and two local density matrices at every index.",
+      "scope_and_credit": "Eqs. (18)–(19) give the pure-product form and Eqs. (27)–(28) write the mixed-product feasible-state form. Spectral refinement preserves the joint state and thus preserves the trace objective of Eq. (13).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty observable family gives the singleton image {0} on each nonempty feasible set. Non-full-rank marginals still give closed affine marginal constraints.",
+      "clause": "unmodified-squared-costs",
+      "conclusion": "The real infimum agrees with the source minimum because the continuous cost attains its minimum on each nonempty compact feasible set.",
+      "definitions": "The operators implement the one-half normalized sum of ordinary matrix squares with the transposes in Eq. (1) and the untransposed version of Eq. (13). For Hermitian K and γ, trace(Kγ) is real by conjugation and cyclicity.",
+      "dependencies": "The infimum-to-minimum correspondence uses finite-dimensional compactness of convex hulls of compact sets, continuity of the partial traces and the linear trace cost.",
+      "hypotheses": "The Hermitian premise ensures each squared difference is positive semidefinite. Coupling density guarantees Hermiticity of the matrix paired with the cost operator.",
+      "nonvacuity": "Explicit product couplings ensure nonempty images. All density matrices form a compact set in finite dimension, and the separable set is the compact convex hull of normalized pure product projectors.",
+      "quantifiers": "Each cost sums over every observable index and the infimum ranges over the entire image of its own constrained coupling set.",
+      "scope_and_credit": "These are the squared unrestricted and separable costs in Eqs. (1) and (13). The pure-ensemble cost in Eq. (83) defines a separate quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For identical endpoints the corrected squared costs are both zero, since both diagonal terms are then equal to the cross term.",
+      "clause": "modifications",
+      "conclusion": "The two subtraction expressions compute the quantities of Eqs. (12) and (90) that appear in Eq. (98).",
+      "definitions": "The two modified squared costs subtract from the cross cost the arithmetic mean of the two squared self-costs of that same type.",
+      "dependencies": "The corrections use the real infima of the previous clause and ordinary real subtraction, addition and division by two.",
+      "hypotheses": "Each cross and diagonal cost is defined on density marginals. The mixed inputs satisfy these conditions on every pair used in the correction.",
+      "nonvacuity": "Distinct mixed endpoints are allowed and the diagonal and cross coupling sets all have product members.",
+      "quantifiers": "Both corrections use the same observable family H and the two input states, evaluated on the diagonal pairs (ρ,ρ) and (σ,σ).",
+      "scope_and_credit": "Tóth and Pitrik use Eq. (12) for quantum couplings and define the separable counterpart in Eq. (90). The correction on each side uses its own cost.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal states are permitted and give equality. The unrestricted observable-family setting includes the special full-family case.",
+      "clause": "comparison-direction",
+      "conclusion": "Equation (98) has modified separable squared cost on the left and modified unrestricted squared cost on the right, with the non-strict relation ≤.",
+      "definitions": "The two real numbers compared are already squared modified costs, each with the self-cost correction accounted for.",
+      "dependencies": "The comparison depends on the separate cost definitions and corrections. Its refutation uses the fixed TrureTuring witness and the checked marginal and mixedness conversions.",
+      "hypotheses": "The states are both mixed and the observables are Hermitian. There is no purity, dimension-two or orthogonal-basis restriction in the conjecture.",
+      "nonvacuity": "The fixed four-dimensional witness has corrected separable cost at least 15/16 and corrected unrestricted cost at most 9/16 for the same inputs and observables.",
+      "quantifiers": "The weak comparison is asserted for every finite dimension and observable family and both mixed density matrices under the preceding premises.",
+      "scope_and_credit": "Géza Tóth and József Pitrik pose Conjecture 1 in arXiv:2506.14523v6. The four-dimensional counterexample is credited to the fixed TrureTuring development.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d47c131fc78c741e268c5fe257a446411afe7f748be6155289c8e019a4f565b",
+  "repository": "lean4human/L4H-20261209-075652-FE8C-TothPitrikModifiedWassersteinComparison",
+  "reviewer_operation": "site-review-sOidO0Sf5kG3rXDFCVWPYHc9HMJWHB_p8lzJplz04m4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the arXiv v6 PDF with the frozen README and Target.lean and verified both localized submission statements. The target retains the full mixed-pair quantifier, Hermitian family, distinct coupling definitions, squared costs, self-cost corrections and weak sign of Eq. (98). Equations (18)–(19) and (A8) specify the order by the retained factor, and Eq. (22) confirms that the transposed observable is paired with the transposed reduced state in Eq. (1). Appendix B Eq. (B9) uses the traced-factor subscripts. The density spectral decomposition justifies the mixedness test and equivalence of pure and mixed product ensembles. The feasible sets are nonempty compact slices with continuous real costs. The adjacent Theorem 7, full-family restriction and separate triangle questions preserve their own scopes. The cited TrureTuring result refutes its own formulation. This candidate adapts the actual witness and infimum bounds using the two transpose-fixed mixed inputs in reversed order so that the frozen proposition is refuted.",
+  "source_digest": "b8c51b99056da27495fcc93d3591e9354cada5aebc30fd720a5ff5cedc48502a",
+  "target_id": "proposition"
+}
