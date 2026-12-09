@@ -24,6 +24,30 @@
           "value": "判定可分耦合代价和一般量子耦合代价各自扣除自代价后，原文提出的比较能否对两个任意混合态成立。"
         }
       },
+      "review": {
+        "boundary_cases": "No trace-one matrix occurs at dimension zero and no mixed density matrix occurs at dimension one. At zero observables or equal endpoints the comparison holds with equality.",
+        "correspondence": {
+          "conclusion": "The modified separable squared transport cost is asserted to be at most the modified unrestricted squared transport cost.",
+          "correspondence": "Finite-dimensional compactness identifies the two continuous minima with real infima. The tensor factors follow Eqs. (18)–(19). The pure-input identity in Eq. (22) pairs Hᵀ with the transposed input in Eq. (1).",
+          "definitions": "Two trace-one positive semidefinite inputs, ordered reduced states, unrestricted and separable coupling sets, half-normalized trace costs and subtraction of the mean squared self-cost.",
+          "hypotheses": "Arbitrary finite dimension and a finite family of Hermitian observables. Both inputs must be mixed density matrices, equivalently non-idempotent density matrices.",
+          "reviewer": "site-review-sOidO0Sf5kG3rXDFCVWPYHc9HMJWHB_p8lzJplz04m4",
+          "scope": "All of Conjecture 1 is represented. Theorem 7 establishes its pure-first-state counterpart. The decomposition and separable triangle questions in §III.C.3 involve triples of states.",
+          "source_statement": "Géza Tóth and József Pitrik, arXiv:2506.14523v6, §III.C.1, p. 10, Conjecture 1, Eq. (98). Use Eqs. (1), (12), (13), (18)–(19), and (90) for the definitions."
+        },
+        "dependencies": "The frozen target imports Mathlib. The disproof adapts the witness and real infimum bounds in TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22. The source correspondence uses the finite-dimensional spectral theorem and compactness.",
+        "domains": "Matrices on a finite-dimensional complex Hilbert space, equal local dimensions for the two-factor coupling, and finite Hermitian observable families.",
+        "evidence": {
+          "audit_sha256": "2b8a0c5f31e01aa10ea8bcc0c268566692d049b9b587b3bd45582626c68074da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d47c131fc78c741e268c5fe257a446411afe7f748be6155289c8e019a4f565b"
+        },
+        "nonvacuity": "Product couplings satisfy both kinds of constraints for every admissible pair. The reviewed pair of different four-dimensional diagonal mixed states and three Hermitian observables makes the proposed inequality strict in the opposite direction.",
+        "preparer": "site-publication-2a168f9c0672f69d5bf10e3890ab1362462619fe",
+        "reviewer": "site-review-sOidO0Sf5kG3rXDFCVWPYHc9HMJWHB_p8lzJplz04m4",
+        "source_sha256": "b8c51b99056da27495fcc93d3591e9354cada5aebc30fd720a5ff5cedc48502a",
+        "target_digest": "7dda55a15132a74f7d1c7b5c873515faf2d149cf90e8933a1a7f04a53c1e2c17"
+      },
       "source": {
         "authors": [
           "Géza Tóth",
@@ -35,7 +59,7 @@
         "revision": "2a168f9c0672f69d5bf10e3890ab1362462619fe",
         "sha256": "b8c51b99056da27495fcc93d3591e9354cada5aebc30fd720a5ff5cedc48502a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7dda55a15132a74f7d1c7b5c873515faf2d149cf90e8933a1a7f04a53c1e2c17"
     }
   }
